@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Sweetheart</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(135deg, #ffd6e8, #ffeef7);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* COMMON */
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 60px 20px;
+}
+.active {
+    display: block;
+}
+
+h1 {
+    font-size: 3rem;
+    color: #ff4d88;
+}
+p {
+    font-size: 1.2rem;
+    color: #444;
+}
+
+button {
+    background: #ff8fb1;
+    border: none;
+    padding: 15px 30px;
+    margin: 15px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: white;
+    transition: 0.3s;
+}
+button:hover {
+    background: #ff5f9e;
+    transform: scale(1.05);
+}
+
+/* SPARKLES */
+.sparkle {
+    position: fixed;
+    width: 6px;
+    height: 6px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: float 5s linear infinite;
+}
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+
+/* CONFETTI */
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+/* LETTER */
+.letter-img {
+    width: 200px;
+    cursor: pointer;
+    margin-top: 30px;
+}
+.letter {
+    display: none;
+    background: #fff0f6;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 600px;
+    margin: 40px auto;
+    font-size: 1.1rem;
+}
+
+/* SAD IMAGE */
+.sad-img {
+    max-width: 300px;
+    border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1>Hie sweet babyboy🫠</h1>
+    <p>i made something for you hehe</p>
+    <p><b>wanna see?</b></p>
+    <button onclick="showPage('yesPage')">ofc yes</button>
+    <button onclick="showPage('noPage')">no</button>
+</div>
+
+<!-- NO PAGE -->
+<div class="page" id="noPage">
+    <h1>😔</h1>
+    <img src="https://i.ibb.co/mVfTZfXw/sad-face.jpg" class="sad-img" alt="sad">
+    <p>
+        Waah maine itti mehnat kri tujhe dekhna bhi nahi hai...  
+        <br>bht hi badia  
+        <br>maar pitai honi chaiye teri  
+        <br><b>chup chap vapis jaa kar yes kar</b>
+    </p>
+    <button onclick="showPage('page1')">take me back bb</button>
+</div>
+
+<!-- YES PAGE -->
+<div class="page" id="yesPage">
+    <h1>P.S. this is not a Love Letter 🤬</h1>
+    <p>scroll a little 👇</p>
+
+    <img src="https://i.ibb.co/83S4pXP/envelope.jpg" class="letter-img" onclick="openLetter()">
+    <p>click on the letter to open it 💌</p>
+
+    <div class="letter" id="letter">
+        <p>
+            <!-- WRITE YOUR LETTER HERE -->
+            TO, My Dear Laksh   
+            <br><br>
+            Hello handsome guy ik you will say bekar ke kaam kar rhi hai website ye voh but i really wanted to wish you ache se iss saal ik irl nahi kra bla bla but dekh toh kitna mast banaya hai sab ik chotu hai jldi bana leta tu but meri bht mehnat kaafi din lage ispe...ye meri first voh hai ye hehe webpage ya kuch bhi keh lo aap toh pro ho aapka kya hai dumb narcissistic bitch ho aap toh...but usko choro han toh mai keh rhi thi ki ...hehehehe aapko bas new year wish karna tha thank you krna tha for existing for being this cutie sweetie lovie lovie sa pretty babyboy
+i just wish that this year would be way way way better than pehle vale baki for you (ik mai bht delusional hu but idc i love the concept of hope hehe)
+            <br><br>
+            Thank you for existing.You will never know how much i love you.
+            <br><br>
+            Happy New Year, Sweet love🫠
+        </p>
+    </div>
+</div>
+
+<script>
+function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 'yesPage') startConfetti();
+}
+
+function openLetter() {
+    document.getElementById('letter').style.display = 'block';
+}
+
+/* SPARKLES */
+for (let i = 0; i < 40; i++) {
+    let s = document.createElement("div");
+    s.className = "sparkle";
+    s.style.left = Math.random() * 100 + "vw";
+    s.style.animationDelay = Math.random() * 5 + "s";
+    document.body.appendChild(s);
+}
+
+/* CONFETTI */
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+function startConfetti() {
+    confetti = [];
+    for (let i = 0; i < 150; i++) {
+        confetti.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 6 + 2,
+            d: Math.random() * 5 + 2
+        });
+    }
+    animate();
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    confetti.forEach(c => {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI*2);
+        ctx.fillStyle = "#ffb3d9";
+        ctx.fill();
+        c.y += c.d;
+        if (c.y > canvas.height) c.y = 0;
+    });
+    requestAnimationFrame(animate);
+}
+</script>
+
+</body>
+</html>
